@@ -1,0 +1,15 @@
+# Data handling in Eternia
+
+This document describes the self-hosted preview. The person running a backend controls its database, hosting, backups, reverse-proxy logs and access policy. Collectors and staff clients connect to the origin set by the operator. Eternia does not select a hosted endpoint on the operator's behalf.
+
+| Data | Collection and retention |
+| --- | --- |
+| Staff accounts and access | Usernames, Argon2id password hashes, scoped grants and linked Java UUIDs are stored in the local database. Web and game sessions expire after eight hours. Device and account access can be revoked. |
+| Server and player status | Fabric, NeoForge and Paper report server status and recent player snapshots, including Java UUID or server-scoped offline identity, name, world, location, game mode and health. Vanilla reports aggregate status and player counts. Latest player observations persist while the installation retains them. |
+| Performance and activity | Minute performance rollups are kept for seven days. Supported player activity and integration event histories use a 30-day window. Old rows are pruned when new reports arrive. Some source health and latest-state summaries persist separately from history. |
+| Moderation and audit | Recorded actors, actions, reasons, timestamps and receipts persist in the local database. Account and collector pairing credentials are stored separately from the game. |
+| Inventory inspection | Occupied slots, item IDs and counts are captured on request and held temporarily in backend memory. An audit entry records the requester, player and server. |
+| Optional modules | Enabled integrations can report player activity, item changes and world coordinates. NeoForge command logging records recognized names and submitter information, with arguments kept out of Eternia. The Plan feature uses the operator's configured Plan site. |
+| Backups | Snapshots preserve the data available at the backup time. The operator controls how long these copies are kept. Restore invalidates previous login sessions, invitations and queued moderation commands. |
+
+The preview has network-scoped access controls. Review grants before exposing sensitive player information to staff. Arrange retention and deletion through the installation operator. The preview includes neither a retention policy editor nor a player self-service export. Minimize access to database files, backups and reverse-proxy logs.
