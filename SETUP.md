@@ -27,7 +27,7 @@ Extract the backend ZIP. Create a separate working directory for the app data an
 **Windows PowerShell**
 
 ```powershell
-$launcher = 'C:\Eternia\backend-0.1.0-preview.3\bin\backend.bat'
+$launcher = 'C:\Eternia\backend-0.1.0-preview.4\bin\backend.bat'
 $env:ETERNIA_OWNER_USERNAME = 'owner'
 $password = Read-Host 'Initial owner password' -AsSecureString
 $env:ETERNIA_OWNER_PASSWORD = [System.Net.NetworkCredential]::new('', $password).Password
@@ -41,7 +41,7 @@ export ETERNIA_OWNER_USERNAME=owner
 read -r -s -p "Initial owner password: " ETERNIA_OWNER_PASSWORD
 printf '\n'
 export ETERNIA_OWNER_PASSWORD
-/opt/eternia/backend-0.1.0-preview.3/bin/backend
+/opt/eternia/backend-0.1.0-preview.4/bin/backend
 unset ETERNIA_OWNER_PASSWORD
 ```
 
@@ -83,7 +83,7 @@ admin.example.net {
 For **vanilla**, keep `enable-status=true` and run the collector alongside the game server, with access to its loopback port. Put `backend-url.txt` in a dedicated collector directory. Launch it with the matching version and game port. Run the link command in the collector console.
 
 ```text
-java -jar eternia-vanilla-collector-0.1.0-preview.3.jar --directory eternia-vanilla --port 25565 --minecraft-version 1.21.1
+java -jar eternia-vanilla-collector-0.1.0-preview.4.jar --directory eternia-vanilla --port 25565 --minecraft-version 1.21.1
 ```
 
 Vanilla provides status, connection counts, player capacity, local response time and connection-count history. Per-player profiles, moderation, inventory, tick metrics and optional integrations require a supported loader collector.
@@ -98,8 +98,22 @@ Installation owners can grant **Manage staff access for this network** to an ope
 
 Open **Alert history** from Overview for ongoing incidents and incidents that ended in the last 30 days. Staff with **Acknowledge active alerts** can record that they reviewed an ongoing incident. Staff with **Change live alert thresholds** can change collector silence and sampled tick-time thresholds under **Overview → Settings**. Both controls are available on the website and in the updated Minecraft staff clients.
 
+### Send new alerts to Discord
+
+Create an incoming webhook in the intended Discord channel. Store one pair per line in a private file readable by the backend service. Find network UUIDs at `/api/v1/web/networks` while signed in as the installation owner.
+
+```text
+NETWORK_UUID https://discord.com/api/webhooks/WEBHOOK_ID/WEBHOOK_TOKEN
+```
+
+Set `ETERNIA_DISCORD_WEBHOOKS_FILE` to the file's full path and restart the backend. New incidents enter the delivery queue. If Discord accepts a post but its confirmation is lost, a retry can repeat the same incident ID. [Discord webhook documentation](https://docs.discord.com/developers/resources/webhook#execute-webhook)
+
+## Review player reports
+
+Players can use `/eterniareport <player> <reason>` on Fabric, NeoForge and Paper with the Preview 4 collector. Both players must be on the same server and included in the latest roster. Staff with **View submitted player reports** and case access can see the inbox under **Cases → Player reports**. Staff with case editing access can dismiss a report or open a case with its original context. A server's command logging can also retain the report text.
+
 ## Back up and upgrade
 
 From the backend working directory, run the packaged launcher with `--backup NEW_BACKUP_DIR` before replacing any binaries. Keep the database and pairing key together. Test a backup using `--restore BACKUP_DIR NEW_WORKING_DIR` and launch that copy on a different local port. Keep the original binaries and data until the upgrade is verified. Backups contain private account and player data. Keep them access-controlled.
 
-Stop the backend and start the new application from the original working directory. Existing Preview 2 collectors can keep reporting. Update the optional staff client JARs to use the new in-game tools, retaining their configuration. Restore reopens accounts and collector links as of the backup time. Reapply later revocations before reopening production traffic. See [Data handling](DATA.md).
+Stop the backend and start the new application from the original working directory. Existing Preview 3 collectors can keep reporting. Update the Fabric, NeoForge or Paper collector to enable player reports. Update the optional staff client JARs to use the new in-game tools, retaining their configuration. Restore reopens accounts and collector links as of the backup time. Reapply later revocations before reopening production traffic. See [Data handling](DATA.md).

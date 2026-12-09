@@ -2,18 +2,19 @@
 
 One web dashboard for a Minecraft network, with an optional in-game dashboard for staff.
 
-[Download Preview 3](https://github.com/Sebastian54/eternia-admin/releases/tag/v0.1.0-preview.3) · [Set up Eternia](SETUP.md) · [Data handling](DATA.md)
+[Download Preview 4](https://github.com/Sebastian54/eternia-admin/releases/tag/v0.1.0-preview.4) · [Set up Eternia](SETUP.md) · [Data handling](DATA.md)
 
 ![Eternia network overview with demo data](overview.png)
 
 - See when collectors last reported, how well player counts are covered, and which servers have slow ticks.
 - Review live alerts and 30 days of ended incidents. See which staff member acknowledged a continuing issue.
+- Turn reports submitted in Minecraft into staff cases. Optionally send new server alerts to Discord.
 - Search player activity and optional mod records. Review supported storage transfers, creative activity and AIT events.
 - Give staff separate permissions for moderation, live inventory inspection, integrations and server settings.
 - Open staff cases from player profiles and manage supported server allowlists with audited collector receipts.
 - Pair Fabric 1.20.1, NeoForge 1.21.1, and Paper 1.20.1 with the same self-hosted backend. Monitor dedicated vanilla 1.20.1 and 1.21.1 with a separate status collector.
 
-[Alert history screenshot](preview3-alerts.png) · [Staff cases screenshot](preview2-cases.png) · [Server allowlist screenshot](preview2-allowlist.png)
+[Player reports screenshot](preview4-player-reports.png) · [Alert history screenshot](preview3-alerts.png) · [Staff cases screenshot](preview2-cases.png) · [Server allowlist screenshot](preview2-allowlist.png)
 
 Download the backend ZIP, then choose a collector for each server. Staff can sign in from the browser or add the matching Minecraft staff client. The preview download includes setup instructions, a data handling guide and the third-party notices.
 
