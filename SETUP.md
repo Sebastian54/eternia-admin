@@ -27,7 +27,7 @@ Extract the backend ZIP. Create a separate working directory for the app data an
 **Windows PowerShell**
 
 ```powershell
-$launcher = 'C:\Eternia\backend-0.1.0-preview.2\bin\backend.bat'
+$launcher = 'C:\Eternia\backend-0.1.0-preview.3\bin\backend.bat'
 $env:ETERNIA_OWNER_USERNAME = 'owner'
 $password = Read-Host 'Initial owner password' -AsSecureString
 $env:ETERNIA_OWNER_PASSWORD = [System.Net.NetworkCredential]::new('', $password).Password
@@ -41,7 +41,7 @@ export ETERNIA_OWNER_USERNAME=owner
 read -r -s -p "Initial owner password: " ETERNIA_OWNER_PASSWORD
 printf '\n'
 export ETERNIA_OWNER_PASSWORD
-/opt/eternia/backend-0.1.0-preview.2/bin/backend
+/opt/eternia/backend-0.1.0-preview.3/bin/backend
 unset ETERNIA_OWNER_PASSWORD
 ```
 
@@ -57,6 +57,22 @@ admin.example.net {
 
 Run the backend behind the proxy with the same origin configured. Keep the optional development operator token unset on a hosted install. Staff sign in to Eternia with their own accounts.
 
+Use `GET /health` to check whether the backend process answers HTTP. `GET /ready` returns HTTP 503 when the backend cannot read the accounts, servers or performance tables. A proxy or service monitor can poll readiness at the local upstream address.
+
+### Separate client rate limits on a shared backend
+
+Enable `ETERNIA_TRUST_PROXY_CLIENT_IP` only when the proxy on the backend machine overwrites `X-Eternia-Client-IP` with the verified client IP on every request. Keep port 8787 on loopback. Set `ETERNIA_WEB_ORIGIN` and `ETERNIA_TRUST_PROXY_CLIENT_IP=true` together. Anonymous sign-in, invitation and pairing requests then get separate budgets by IPv4 address or IPv6 subnet. When staff accept an invitation while signed in or approve a pairing, the limit follows their account.
+
+For Caddy directly facing the internet, configure the upstream like this. When another proxy or CDN sits in front of Caddy, configure Caddy's trusted proxies first and use its verified `{client_ip}` placeholder. Leave the Eternia trust option disabled until the proxy can provide a verified address. [Caddy reverse proxy headers](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy) · [Caddy trusted proxy settings](https://caddyserver.com/docs/caddyfile/options#trusted-proxies)
+
+```caddyfile
+admin.example.net {
+    reverse_proxy 127.0.0.1:8787 {
+        header_up X-Eternia-Client-IP {http.request.remote.host}
+    }
+}
+```
+
 ## Pair a Minecraft server
 
 1. In **Network overview**, choose **Link server** and give it a display name.
@@ -67,7 +83,7 @@ Run the backend behind the proxy with the same origin configured. Keep the optio
 For **vanilla**, keep `enable-status=true` and run the collector alongside the game server, with access to its loopback port. Put `backend-url.txt` in a dedicated collector directory. Launch it with the matching version and game port. Run the link command in the collector console.
 
 ```text
-java -jar eternia-vanilla-collector-0.1.0-preview.2.jar --directory eternia-vanilla --port 25565 --minecraft-version 1.21.1
+java -jar eternia-vanilla-collector-0.1.0-preview.3.jar --directory eternia-vanilla --port 25565 --minecraft-version 1.21.1
 ```
 
 Vanilla provides status, connection counts, player capacity, local response time and connection-count history. Per-player profiles, moderation, inventory, tick metrics and optional integrations require a supported loader collector.
@@ -76,10 +92,14 @@ Vanilla provides status, connection counts, player capacity, local response time
 
 Open **Staff access** to invite an account. Share the one-time code privately and use **Permissions** to select what the account can do. A Manager starts with broader permissions, and inventory inspection is a separate grant. To use the in-game client, link the account to an authenticated Java UUID observed on the network. Install the matching staff client on that player's machine, press **F8**, pair it with the same origin and approve the code under **Game clients** in the signed-in browser.
 
-## Back up and upgrade
+Installation owners can grant **Manage staff access for this network** to an operator. That operator can invite staff, edit network roles and grants, and revoke access. The installation owner assigns other staff administrators and handles Minecraft account linking. Existing staff can accept a delegated invitation while signed in using **Accept invitation** in the workspace footer.
 
-Preview 2 adds **Cases** to player profiles and **Allowlist** to active Fabric, NeoForge and Paper server details. Grant view access separately from editing access for each feature. Adding to an allowlist requires a verified Java UUID and native online mode on the target server. Update both the backend and the desired collector to manage an allowlist from Eternia.
+## Review alerts
+
+Open **Alert history** from Overview for ongoing incidents and incidents that ended in the last 30 days. Staff with **Acknowledge active alerts** can record that they reviewed an ongoing incident. Staff with **Change live alert thresholds** can change collector silence and sampled tick-time thresholds under **Overview → Settings**. Both controls are available on the website and in the updated Minecraft staff clients.
+
+## Back up and upgrade
 
 From the backend working directory, run the packaged launcher with `--backup NEW_BACKUP_DIR` before replacing any binaries. Keep the database and pairing key together. Test a backup using `--restore BACKUP_DIR NEW_WORKING_DIR` and launch that copy on a different local port. Keep the original binaries and data until the upgrade is verified. Backups contain private account and player data. Keep them access-controlled.
 
-Stop the backend, replace its application files, then restart it from its original working directory. Replace collector or staff client JARs during their normal restart window, retaining their configuration. Restore reopens accounts and collector links as of the backup time. Reapply later revocations before reopening production traffic. See [Data handling](DATA.md).
+Stop the backend and start the new application from the original working directory. Existing Preview 2 collectors can keep reporting. Update the optional staff client JARs to use the new in-game tools, retaining their configuration. Restore reopens accounts and collector links as of the backup time. Reapply later revocations before reopening production traffic. See [Data handling](DATA.md).
