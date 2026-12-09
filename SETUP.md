@@ -27,7 +27,7 @@ Extract the backend ZIP. Create a separate working directory for the app data an
 **Windows PowerShell**
 
 ```powershell
-$launcher = 'C:\Eternia\backend-0.1.0-preview.1\bin\backend.bat'
+$launcher = 'C:\Eternia\backend-0.1.0-preview.2\bin\backend.bat'
 $env:ETERNIA_OWNER_USERNAME = 'owner'
 $password = Read-Host 'Initial owner password' -AsSecureString
 $env:ETERNIA_OWNER_PASSWORD = [System.Net.NetworkCredential]::new('', $password).Password
@@ -41,7 +41,7 @@ export ETERNIA_OWNER_USERNAME=owner
 read -r -s -p "Initial owner password: " ETERNIA_OWNER_PASSWORD
 printf '\n'
 export ETERNIA_OWNER_PASSWORD
-/opt/eternia/backend-0.1.0-preview.1/bin/backend
+/opt/eternia/backend-0.1.0-preview.2/bin/backend
 unset ETERNIA_OWNER_PASSWORD
 ```
 
@@ -67,7 +67,7 @@ Run the backend behind the proxy with the same origin configured. Keep the optio
 For **vanilla**, keep `enable-status=true` and run the collector alongside the game server, with access to its loopback port. Put `backend-url.txt` in a dedicated collector directory. Launch it with the matching version and game port. Run the link command in the collector console.
 
 ```text
-java -jar eternia-vanilla-collector-0.1.0-preview.1.jar --directory eternia-vanilla --port 25565 --minecraft-version 1.21.1
+java -jar eternia-vanilla-collector-0.1.0-preview.2.jar --directory eternia-vanilla --port 25565 --minecraft-version 1.21.1
 ```
 
 Vanilla provides status, connection counts, player capacity, local response time and connection-count history. Per-player profiles, moderation, inventory, tick metrics and optional integrations require a supported loader collector.
@@ -78,6 +78,8 @@ Open **Staff access** to invite an account. Share the one-time code privately an
 
 ## Back up and upgrade
 
+Preview 2 adds **Cases** to player profiles and **Allowlist** to active Fabric, NeoForge and Paper server details. Grant view access separately from editing access for each feature. Adding to an allowlist requires a verified Java UUID and native online mode on the target server. Update both the backend and the desired collector to manage an allowlist from Eternia.
+
 From the backend working directory, run the packaged launcher with `--backup NEW_BACKUP_DIR` before replacing any binaries. Keep the database and pairing key together. Test a backup using `--restore BACKUP_DIR NEW_WORKING_DIR` and launch that copy on a different local port. Keep the original binaries and data until the upgrade is verified. Backups contain private account and player data. Keep them access-controlled.
 
-Stop the backend, replace its application files, then restart it from its original working directory. Replace collector or staff client JARs only during their normal restart window, retaining their configuration. Restore reopens accounts and collector links as of the backup time. Reapply later revocations before reopening production traffic. See [Data handling](DATA.md).
+Stop the backend, replace its application files, then restart it from its original working directory. Replace collector or staff client JARs during their normal restart window, retaining their configuration. Restore reopens accounts and collector links as of the backup time. Reapply later revocations before reopening production traffic. See [Data handling](DATA.md).
