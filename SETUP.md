@@ -27,7 +27,7 @@ Extract the backend ZIP. Create a separate working directory for the app data an
 **Windows PowerShell**
 
 ```powershell
-$launcher = 'C:\Eternia\backend-0.1.0-preview.4\bin\backend.bat'
+$launcher = 'C:\Eternia\backend-0.1.0-preview.5\bin\backend.bat'
 $env:ETERNIA_OWNER_USERNAME = 'owner'
 $password = Read-Host 'Initial owner password' -AsSecureString
 $env:ETERNIA_OWNER_PASSWORD = [System.Net.NetworkCredential]::new('', $password).Password
@@ -41,7 +41,7 @@ export ETERNIA_OWNER_USERNAME=owner
 read -r -s -p "Initial owner password: " ETERNIA_OWNER_PASSWORD
 printf '\n'
 export ETERNIA_OWNER_PASSWORD
-/opt/eternia/backend-0.1.0-preview.4/bin/backend
+/opt/eternia/backend-0.1.0-preview.5/bin/backend
 unset ETERNIA_OWNER_PASSWORD
 ```
 
@@ -83,10 +83,10 @@ admin.example.net {
 For **vanilla**, keep `enable-status=true` and run the collector alongside the game server, with access to its loopback port. Put `backend-url.txt` in a dedicated collector directory. Launch it with the matching version and game port. Run the link command in the collector console.
 
 ```text
-java -jar eternia-vanilla-collector-0.1.0-preview.4.jar --directory eternia-vanilla --port 25565 --minecraft-version 1.21.1
+java -jar eternia-vanilla-collector-0.1.0-preview.5.jar --directory eternia-vanilla --port 25565 --minecraft-version 1.21.1
 ```
 
-Vanilla provides status, connection counts, player capacity, local response time and connection-count history. Per-player profiles, moderation, inventory, tick metrics and optional integrations require a supported loader collector.
+Vanilla provides status, connection counts, player capacity, local response time and connection-count history. To include joins and departures in **Activity**, add `--log-file "/path/to/minecraft/logs/latest.log"` and give the collector process read access to that file. Collection starts at the end of the log after enrollment or collector restart. A departure is paired with a join seen by that collector process. The entries have server-scoped player names and use the collector observation time. Per-player profiles, moderation, inventory, tick metrics and optional integrations require a supported loader collector.
 
 ## Give staff access
 
@@ -116,4 +116,4 @@ Players can use `/eterniareport <player> <reason>` on Fabric, NeoForge and Paper
 
 From the backend working directory, run the packaged launcher with `--backup NEW_BACKUP_DIR` before replacing any binaries. Keep the database and pairing key together. Test a backup using `--restore BACKUP_DIR NEW_WORKING_DIR` and launch that copy on a different local port. Keep the original binaries and data until the upgrade is verified. Backups contain private account and player data. Keep them access-controlled.
 
-Stop the backend and start the new application from the original working directory. Existing Preview 3 collectors can keep reporting. Update the Fabric, NeoForge or Paper collector to enable player reports. Update the optional staff client JARs to use the new in-game tools, retaining their configuration. Restore reopens accounts and collector links as of the backup time. Reapply later revocations before reopening production traffic. See [Data handling](DATA.md).
+Stop the backend and start the new application from the original working directory. Existing Preview 4 collectors can keep reporting. Update the vanilla collector to enable log activity, and update the Fabric, NeoForge or Paper collector to receive staff warnings. Update the optional staff client JARs to use the new in-game tools, retaining their configuration. Restore reopens accounts and collector links as of the backup time. Reapply later revocations before reopening production traffic. See [Data handling](DATA.md).
