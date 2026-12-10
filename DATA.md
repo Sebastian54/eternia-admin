@@ -23,3 +23,9 @@ Staff can explicitly save an inventory capture to a case. The database and backu
 The preview has network-scoped access controls. Review grants before exposing sensitive player information to staff. Arrange retention and deletion through the installation operator. The preview includes neither a retention policy editor nor a player self-service export. Minimize access to database files, backups and reverse-proxy logs.
 
 Preview 6 stores the last gameplay statistics reported for each player and server, including deaths, kills, jumps, walked distance, and game ticks played. Staff with player-details access can read the latest sample. The database and its backups retain that sample while the installation retains the player observation.
+
+Preview 7 records each game mode request with the player, server, requested mode, staff account, reason, and outcome. Staff with the game mode grant can read that history.
+
+Health change requests retain the player, server, requested HP, staff account, reason, and outcome. Staff with the health change grant can see those receipts.
+
+Teleport requests retain the source player, destination player, their connection identifiers, server, staff account, reason, and outcome. Staff with the teleport grant can see the player names and receipt, without connection identifiers, in the action history.

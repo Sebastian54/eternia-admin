@@ -2,7 +2,7 @@
 
 One web dashboard for a Minecraft network, with an optional in-game dashboard for staff.
 
-[Download Preview 6](https://github.com/Sebastian54/eternia-admin/releases/tag/v0.1.0-preview.6) · [Set up Eternia](SETUP.md) · [Data handling](DATA.md)
+[Download Preview 7](https://github.com/Sebastian54/eternia-admin/releases/tag/v0.1.0-preview.7) · [Set up Eternia](SETUP.md) · [Data handling](DATA.md)
 
 ![Eternia network overview with demo data](overview.png)
 
@@ -12,6 +12,7 @@ One web dashboard for a Minecraft network, with an optional in-game dashboard fo
 - Search player activity and optional mod records. Review supported storage transfers, creative activity and AIT events.
 - View daily player activity, current connection age, and the latest gameplay totals reported by each server.
 - Give staff separate permissions for moderation, live inventory inspection, integrations and server settings. Send private warnings and review delivery outcomes.
+- Change game mode or health, or move a player to another connected player on the same server. The website and both staff clients show the same separate permissions and action histories.
 - Open staff cases from player profiles, attach activity and inventory captures, and compare two saved inventories slot by slot.
 - Pair Fabric 1.20.1, NeoForge 1.21.1, and Paper 1.20.1 with the same self-hosted backend. Monitor dedicated vanilla 1.20.1 and 1.21.1 with a separate collector that can read new joins and departures.
 

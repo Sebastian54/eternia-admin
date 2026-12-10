@@ -27,7 +27,7 @@ Extract the backend ZIP. Create a separate working directory for the app data an
 **Windows PowerShell**
 
 ```powershell
-$launcher = 'C:\Eternia\backend-0.1.0-preview.6\bin\backend.bat'
+$launcher = 'C:\Eternia\backend-0.1.0-preview.7\bin\backend.bat'
 $env:ETERNIA_OWNER_USERNAME = 'owner'
 $password = Read-Host 'Initial owner password' -AsSecureString
 $env:ETERNIA_OWNER_PASSWORD = [System.Net.NetworkCredential]::new('', $password).Password
@@ -41,7 +41,7 @@ export ETERNIA_OWNER_USERNAME=owner
 read -r -s -p "Initial owner password: " ETERNIA_OWNER_PASSWORD
 printf '\n'
 export ETERNIA_OWNER_PASSWORD
-/opt/eternia/backend-0.1.0-preview.6/bin/backend
+/opt/eternia/backend-0.1.0-preview.7/bin/backend
 unset ETERNIA_OWNER_PASSWORD
 ```
 
@@ -83,7 +83,7 @@ admin.example.net {
 For **vanilla**, keep `enable-status=true` and run the collector alongside the game server, with access to its loopback port. Put `backend-url.txt` in a dedicated collector directory. Launch it with the matching version and game port. Run the link command in the collector console.
 
 ```text
-java -jar eternia-vanilla-collector-0.1.0-preview.6.jar --directory eternia-vanilla --port 25565 --minecraft-version 1.21.1
+java -jar eternia-vanilla-collector-0.1.0-preview.7.jar --directory eternia-vanilla --port 25565 --minecraft-version 1.21.1 --log-file "/path/to/minecraft/logs/latest.log"
 ```
 
 Vanilla provides status, connection counts, player capacity, local response time and connection-count history. To include joins and departures in **Activity**, add `--log-file "/path/to/minecraft/logs/latest.log"` and give the collector process read access to that file. Collection starts at the end of the log after enrollment or collector restart. A departure is paired with a join seen by that collector process. The entries have server-scoped player names and use the collector observation time. Per-player profiles, moderation, inventory, tick metrics and optional integrations require a supported loader collector.
@@ -118,8 +118,12 @@ Open **Activity** to see totals for a server and time range. Search for a player
 
 Staff with activity access can see the age of a current connection on the player profile when the collector has supplied a fresh sample. Under **Minecraft statistics**, staff with player-details access can see the latest gameplay totals for each server. Minecraft play time converts the game's recorded ticks at 20 ticks per second.
 
+## Change a connected player
+
+Open **Players** and choose the player and server. Preview 7 adds **Change game mode**, **Set health**, and **Teleport player** for current connections on updated Fabric, NeoForge, and Paper collectors. Choose a connected destination on the same server when teleporting. Supply a reason and open the corresponding history to check the collector's receipt. In **Staff access**, grant each action separately.
+
 ## Back up and upgrade
 
 From the backend working directory, run the packaged launcher with `--backup NEW_BACKUP_DIR` before replacing any binaries. Keep the database and pairing key together. Test a backup using `--restore BACKUP_DIR NEW_WORKING_DIR` and launch that copy on a different local port. Keep the original binaries and data until the upgrade is verified. Backups contain private account and player data. Keep them access-controlled.
 
-Stop the backend and start the new application from the original working directory. Existing Preview 5 collectors can keep reporting. Update the Fabric, NeoForge, or Paper collector to report Minecraft gameplay totals and update the optional staff client JARs to see the statistics in game. Retain the collector and staff-client configuration. Restore reopens accounts and collector links as of the backup time. Reapply later revocations before reopening production traffic. See [Data handling](DATA.md).
+Stop the backend and start the new application from the original working directory. Existing Preview 6 collectors can keep reporting. Update the Fabric, NeoForge, or Paper collector for the new player actions, and update the optional staff-client JARs to access them in game. Retain the collector and staff-client configuration. Restore reopens accounts and collector links as of the backup time. Reapply later revocations before reopening production traffic. See [Data handling](DATA.md).
