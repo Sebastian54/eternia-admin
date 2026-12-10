@@ -29,3 +29,5 @@ Preview 7 records each game mode request with the player, server, requested mode
 Health change requests retain the player, server, requested HP, staff account, reason, and outcome. Staff with the health change grant can see those receipts.
 
 Teleport requests retain the source player, destination player, their connection identifiers, server, staff account, reason, and outcome. Staff with the teleport grant can see the player names and receipt, without connection identifiers, in the action history.
+
+Preview 8 supports optional report location collection. If the network enables it, updated collectors can send the reporter’s dimension and block coordinates when a new report is submitted. Those coordinates remain with the report and can be read from a case opened from it. Staff need case access, report access, and player-details access to read that evidence. Turning off collection affects future reports. A visit records the staff account, linked Java player and connection, source report, server, and outcome.

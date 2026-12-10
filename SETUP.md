@@ -27,7 +27,7 @@ Extract the backend ZIP. Create a separate working directory for the app data an
 **Windows PowerShell**
 
 ```powershell
-$launcher = 'C:\Eternia\backend-0.1.0-preview.7\bin\backend.bat'
+$launcher = 'C:\Eternia\backend-0.1.0-preview.8\bin\backend.bat'
 $env:ETERNIA_OWNER_USERNAME = 'owner'
 $password = Read-Host 'Initial owner password' -AsSecureString
 $env:ETERNIA_OWNER_PASSWORD = [System.Net.NetworkCredential]::new('', $password).Password
@@ -41,7 +41,7 @@ export ETERNIA_OWNER_USERNAME=owner
 read -r -s -p "Initial owner password: " ETERNIA_OWNER_PASSWORD
 printf '\n'
 export ETERNIA_OWNER_PASSWORD
-/opt/eternia/backend-0.1.0-preview.7/bin/backend
+/opt/eternia/backend-0.1.0-preview.8/bin/backend
 unset ETERNIA_OWNER_PASSWORD
 ```
 
@@ -83,7 +83,7 @@ admin.example.net {
 For **vanilla**, keep `enable-status=true` and run the collector alongside the game server, with access to its loopback port. Put `backend-url.txt` in a dedicated collector directory. Launch it with the matching version and game port. Run the link command in the collector console.
 
 ```text
-java -jar eternia-vanilla-collector-0.1.0-preview.7.jar --directory eternia-vanilla --port 25565 --minecraft-version 1.21.1 --log-file "/path/to/minecraft/logs/latest.log"
+java -jar eternia-vanilla-collector-0.1.0-preview.8.jar --directory eternia-vanilla --port 25565 --minecraft-version 1.21.1 --log-file "/path/to/minecraft/logs/latest.log"
 ```
 
 Vanilla provides status, connection counts, player capacity, local response time and connection-count history. To include joins and departures in **Activity**, add `--log-file "/path/to/minecraft/logs/latest.log"` and give the collector process read access to that file. Collection starts at the end of the log after enrollment or collector restart. A departure is paired with a join seen by that collector process. The entries have server-scoped player names and use the collector observation time. Per-player profiles, moderation, inventory, tick metrics and optional integrations require a supported loader collector.
@@ -111,6 +111,8 @@ Set `ETERNIA_DISCORD_WEBHOOKS_FILE` to the file's full path and restart the back
 ## Review player reports
 
 Players can use `/eterniareport <player> <reason>` on Fabric, NeoForge and Paper with the Preview 4 collector. Both players must be on the same server and included in the latest roster. Staff with **View submitted player reports** and case access can see the inbox under **Cases → Player reports**. Staff with case editing access can dismiss a report or open a case with its original context. A server's command logging can also retain the report text.
+
+In **Overview → Settings → Report location settings**, opt in to saving the reporter’s block and dimension with new reports. Staff who can read cases, reports, and player details can see that evidence in the inbox or promoted case. With the additional **Visit saved report locations with your linked player** permission, staff can visit the saved block using their verified Java player while it is connected to the reporting server. The collector checks the landing and records the result in the action receipt.
 
 ## Player statistics
 

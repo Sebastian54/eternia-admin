@@ -2,13 +2,13 @@
 
 One web dashboard for a Minecraft network, with an optional in-game dashboard for staff.
 
-[Download Preview 7](https://github.com/Sebastian54/eternia-admin/releases/tag/v0.1.0-preview.7) · [Set up Eternia](SETUP.md) · [Data handling](DATA.md)
+[Download Preview 8](https://github.com/Sebastian54/eternia-admin/releases/tag/v0.1.0-preview.8) · [Set up Eternia](SETUP.md) · [Data handling](DATA.md)
 
 ![Eternia network overview with demo data](overview.png)
 
 - See when collectors last reported, how well player counts are covered, and which servers have slow ticks.
 - Review live alerts and 30 days of ended incidents. See which staff member acknowledged a continuing issue.
-- Turn reports submitted in Minecraft into staff cases. Optionally send new server alerts to Discord.
+- Turn reports submitted in Minecraft into staff cases. Optionally save reporter locations and let permitted staff visit the saved block. Configure Discord delivery for new server alerts.
 - Search player activity and optional mod records. Review supported storage transfers, creative activity and AIT events.
 - View daily player activity, current connection age, and the latest gameplay totals reported by each server.
 - Give staff separate permissions for moderation, live inventory inspection, integrations and server settings. Send private warnings and review delivery outcomes.
