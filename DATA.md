@@ -21,3 +21,5 @@ This document describes the self-hosted preview. The person running a backend co
 Staff can explicitly save an inventory capture to a case. The database and backups then retain its occupied slots, item IDs, quantities, source server, capture time, and staff attribution for the lifetime of the case. Staff need both case-view and inventory-inspection access to read the saved capture.
 
 The preview has network-scoped access controls. Review grants before exposing sensitive player information to staff. Arrange retention and deletion through the installation operator. The preview includes neither a retention policy editor nor a player self-service export. Minimize access to database files, backups and reverse-proxy logs.
+
+Preview 6 stores the last gameplay statistics reported for each player and server, including deaths, kills, jumps, walked distance, and game ticks played. Staff with player-details access can read the latest sample. The database and its backups retain that sample while the installation retains the player observation.

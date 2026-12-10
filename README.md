@@ -2,7 +2,7 @@
 
 One web dashboard for a Minecraft network, with an optional in-game dashboard for staff.
 
-[Download Preview 5](https://github.com/Sebastian54/eternia-admin/releases/tag/v0.1.0-preview.5) · [Set up Eternia](SETUP.md) · [Data handling](DATA.md)
+[Download Preview 6](https://github.com/Sebastian54/eternia-admin/releases/tag/v0.1.0-preview.6) · [Set up Eternia](SETUP.md) · [Data handling](DATA.md)
 
 ![Eternia network overview with demo data](overview.png)
 
@@ -10,11 +10,12 @@ One web dashboard for a Minecraft network, with an optional in-game dashboard fo
 - Review live alerts and 30 days of ended incidents. See which staff member acknowledged a continuing issue.
 - Turn reports submitted in Minecraft into staff cases. Optionally send new server alerts to Discord.
 - Search player activity and optional mod records. Review supported storage transfers, creative activity and AIT events.
+- View daily player activity, current connection age, and the latest gameplay totals reported by each server.
 - Give staff separate permissions for moderation, live inventory inspection, integrations and server settings. Send private warnings and review delivery outcomes.
 - Open staff cases from player profiles, attach activity and inventory captures, and compare two saved inventories slot by slot.
 - Pair Fabric 1.20.1, NeoForge 1.21.1, and Paper 1.20.1 with the same self-hosted backend. Monitor dedicated vanilla 1.20.1 and 1.21.1 with a separate collector that can read new joins and departures.
 
-[Inventory comparison screenshot](preview5-inventory-comparison.png) · [Player reports screenshot](preview4-player-reports.png) · [Alert history screenshot](preview3-alerts.png) · [Staff cases screenshot](preview2-cases.png) · [Server allowlist screenshot](preview2-allowlist.png)
+[Daily activity screenshot](preview6-daily-activity.png) · [Inventory comparison screenshot](preview5-inventory-comparison.png) · [Player reports screenshot](preview4-player-reports.png) · [Alert history screenshot](preview3-alerts.png) · [Staff cases screenshot](preview2-cases.png) · [Server allowlist screenshot](preview2-allowlist.png)
 
 Download the backend ZIP, then choose a collector for each server. Staff can sign in from the browser or add the matching Minecraft staff client. The preview download includes setup instructions, a data handling guide and the third-party notices.
 
